@@ -1,94 +1,45 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact | Russell's Woodart</title>
-  <link rel="stylesheet" href="/style.css"/>
-  <style>
-    .contact-wrap { max-width: 720px; margin: 0 auto; }
-    form.contact { background:#fff; padding: 16px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,.08); }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .row > div { display:flex; flex-direction:column; }
-    label { font-weight:700; margin-bottom:6px; }
-    input, textarea { padding: 10px; border:1px solid #ddd; border-radius: 8px; font-size: 1rem; }
-    textarea { min-height: 150px; resize: vertical; }
-    .contact .btn { margin-top: 12px; }
-    @media (max-width:680px){ .row { grid-template-columns: 1fr; } }
-  </style>
+  <link rel="icon" type="image/webp" href="Images/Woodart-240.webp">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="contact.js"></script>
+  <script defer src="cart.js?v=5"></script>
 </head>
 <body>
   <header class="site-header">
-    <div class="header-left">
-      <a href="/index.html"><img src="/Images/Logo.png" alt="Russell's Woodart logo" class="header-logo"/></a>
-      <div class="title-block">
-        <h1 class="site-title">Russell's Woodart</h1>
-        <p class="tagline">Inspired by nature, shaped by hand</p>
-      </div>
-    </div>
-    <nav class="nav">
-      <a href="/index.html">Home</a>
-      <a href="/gallery.html">Gallery</a>
-      <a href="/shop.html">Shop</a>
-      <a href="/contact.html">Contact</a>
+    <a class="brand" href="index.html">
+      <img src="Images/Woodart-240.webp" width="80" height="80" alt="Russell's Woodart tree logo" class="header-logo">
+      <span class="title-block"><span class="site-title">Russell's Woodart</span>
+        <span class="tagline">Inspired by nature, shaped by hand</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="shop.html">Shop</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+      <button id="headerCartBtn" class="cart-link" type="button" aria-haspopup="dialog" aria-controls="cartDrawer" hidden>Cart (<span id="cartCount">0</span>)</button>
     </nav>
-    <div class="header-right">
-      <button id="headerCartBtn" class="cart-link">
-        <span class="icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 .001 4.001A2 2 0 0 0 17 18zM6.2 5l.4 2h12.2l-1.2 6H8.3l-.3-1.5H6.5L7.2 16h11.2a1 1 0 0 0 .98-.804l1.5-7.5A1 1 0 0 0 19.9 6H6.8L6.5 4.5A1 1 0 0 0 5.5 4H4v2h1.2z"/></svg>
-        </span>
-        Cart (<span id="cartCount">0</span>)
-      </button>
-    </div>
   </header>
-
-  <!-- CART DRAWER -->
-  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
-    <div class="cart-header">
-      <h3 style="margin:0">Your Cart</h3>
-      <button id="closeCart" class="btn" style="padding:6px 10px">Close</button>
-    </div>
-    <div class="cart-items" id="cartItems"></div>
-    <div class="cart-total"><span>Total</span><span id="cartTotal">$0.00</span></div>
-    <div class="paypal-wrap">
-      <div id="paypal-button-container"></div>
-      <small style="color:#777;display:block;margin-top:6px;">PayPal checkout — USD</small>
-    </div>
-  </aside>
-
   <main class="contact-wrap">
-    <h2>Contact / Custom Order</h2>
-    <p>Please tell me about the piece you have in mind. I’ll reply by email.</p>
-
-    <!-- Simple mailto form (opens user’s email client) -->
-    <form class="contact" action="mailto:russellm.woodart.@gmail.com" method="POST" enctype="text/plain">
-      <input type="hidden" name="subject" value="Custom Order / Inquiry from russellwoodart.com" />
+    <h1>Contact / Custom Order</h1>
+    <p>For questions about a piece or a custom order, email <a class="email" href="mailto:russellm.woodart@gmail.com">russellm.woodart@gmail.com</a>.</p>
+    <form class="contact" id="inquiry" action="mailto:russellm.woodart@gmail.com" method="post" enctype="text/plain">
       <div class="row">
-        <div>
-          <label for="name">Your Name</label>
-          <input id="name" name="name" required />
-        </div>
-        <div>
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" required />
-        </div>
+        <label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
       </div>
-      <div>
-        <label for="details">Describe what you’d like (wood, size, finish, timeline, budget)</label>
-        <textarea id="details" name="details" required></textarea>
-      </div>
-      <button class="btn" type="submit">Send</button>
+      <label>Piece or project (optional)<input name="piece" id="piece" maxlength="120"></label>
+      <label>Your message<textarea name="details" id="details" rows="6" required></textarea></label>
+      <p>This opens a draft in your email app. Review it and press Send there.</p>
+      <button class="btn" type="submit">Open email draft</button>
+      <p id="email-help" role="status" hidden>If no draft opens, copy your message and email it to <a class="email" href="mailto:russellm.woodart@gmail.com">russellm.woodart@gmail.com</a>.</p>
     </form>
-
-    <p style="color:#777;margin-top:10px;">
-      Prefer to email directly? Write me at
-      <a href="mailto:russellm.woodart.@gmail.com">russellm.woodart.@gmail.com</a>.
-    </p>
   </main>
-
-  <footer><p>&copy; 2025 Russell's Woodart</p></footer>
-
-  <script src="https://www.paypal.com/sdk/js?client-id=sb&currency=USD"></script>
-  <script src="/cart.js?v=3"></script>
+  <footer><p>© Russell's Woodart</p></footer>
 </body>
 </html>

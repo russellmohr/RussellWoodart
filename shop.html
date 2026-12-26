@@ -1,97 +1,70 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shop | Russell's Woodart</title>
-  <link rel="stylesheet" href="/style.css"/>
+  <link rel="icon" type="image/webp" href="Images/Woodart-240.webp">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="cart.js?v=5"></script>
 </head>
 <body>
   <header class="site-header">
-    <div class="header-left">
-      <a href="/index.html"><img src="/Images/Logo.png" alt="Russell's Woodart logo" class="header-logo"/></a>
-      <div class="title-block">
-        <h1 class="site-title">Russell's Woodart</h1>
-        <p class="tagline">Inspired by nature, shaped by hand</p>
-      </div>
-    </div>
-    <nav class="nav">
-      <a href="/index.html">Home</a>
-      <a href="/gallery.html">Gallery</a>
-      <a href="/shop.html">Shop</a>
-      <a href="/contact.html">Contact</a>
+    <a class="brand" href="index.html">
+      <img src="Images/Woodart-240.webp" width="80" height="80" alt="Russell's Woodart tree logo" class="header-logo">
+      <span class="title-block"><span class="site-title">Russell's Woodart</span>
+        <span class="tagline">Inspired by nature, shaped by hand</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="shop.html" aria-current="page">Shop</a>
+      <a href="contact.html">Contact</a>
+      <button id="headerCartBtn" class="cart-link" type="button" aria-haspopup="dialog" aria-controls="cartDrawer" hidden>Cart (<span id="cartCount">0</span>)</button>
     </nav>
-    <div class="header-right">
-      <button id="headerCartBtn" class="cart-link">
-        <span class="icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 .001 4.001A2 2 0 0 0 17 18zM6.2 5l.4 2h12.2l-1.2 6H8.3l-.3-1.5H6.5L7.2 16h11.2a1 1 0 0 0 .98-.804l1.5-7.5A1 1 0 0 0 19.9 6H6.8L6.5 4.5A1 1 0 0 0 5.5 4H4v2h1.2z"/></svg>
-        </span>
-        Cart (<span id="cartCount">0</span>)
-      </button>
-    </div>
   </header>
-
-  <!-- CART DRAWER -->
-  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
-    <div class="cart-header">
-      <h3 style="margin:0">Your Cart</h3>
-      <button id="closeCart" class="btn" style="padding:6px 10px">Close</button>
-    </div>
-    <div class="cart-items" id="cartItems"></div>
-    <div class="cart-total"><span>Total</span><span id="cartTotal">$0.00</span></div>
-    <div class="paypal-wrap">
-      <div id="paypal-button-container"></div>
-      <small style="color:#777;display:block;margin-top:6px;">PayPal checkout — USD</small>
-    </div>
-  </aside>
-
   <main class="shop">
-    <h2>Shop</h2>
-    <p class="sub">Available pieces ready to ship. One-of-a-kind works.</p>
-
-    <div class="products">
-      <div class="product-card">
-        <img src="/Images/Gallery/GoldenManHF/GoldenManHF-1.jpg" alt="Manzanita Hollow Form — Golden Epoxy"/>
-        <div class="product-body">
-          <h3 class="product-title">Manzanita Hollow Form — Golden Epoxy</h3>
-          <p class="product-sub">Manzanita burl + golden epoxy</p>
-          <div class="price">USD $450</div>
-          <button class="btn-add" data-add="GoldenManHF" onclick="RWCart.add('GoldenManHF')">Add to Cart</button>
-          <a class="btn" style="display:inline-block;margin-top:8px" href="/Pieces/GoldenManHF.html">View details</a>
-        </div>
-      </div>
-
-      <div class="product-card">
-        <img src="/Images/Gallery/SegmentBocoteBowl/SegmentBocoteBowl-1.jpg" alt="Segment Bocote Bowl"/>
-        <div class="product-body">
-          <h3 class="product-title">Segment Bocote Bowl</h3>
-          <p class="product-sub">Segmented Bocote bowl</p>
-          <div class="price">USD $350</div>
-          <button class="btn-add" data-add="SegmentBocoteBowl" onclick="RWCart.add('SegmentBocoteBowl')">Add to Cart</button>
-          <a class="btn" style="display:inline-block;margin-top:8px" href="/Pieces/SegmentBocoteBowl.html">View details</a>
-        </div>
-      </div>
-
-      <div class="product-card">
-        <img src="/Images/Gallery/CherryBurlGoblet/CherryBurlGoblet-1.jpg" alt="Cherry Burl Goblet"/>
-        <div class="product-body">
-          <h3 class="product-title">Cherry Burl Goblet</h3>
-          <p class="product-sub">Cherry burl, oil-wax finish</p>
-          <div class="price">USD $750</div>
-          <button class="btn-add" data-add="CherryBurlGoblet" onclick="RWCart.add('CherryBurlGoblet')">Add to Cart</button>
-          <a class="btn" style="display:inline-block;margin-top:8px" href="/Pieces/CherryBurlGoblet.html">View details</a>
-        </div>
-      </div>
+    <h1>Shop</h1>
+    <p class="sub">Each piece is one of a kind. Add an available piece to your cart, then email me to confirm the order and shipping.</p>
+    <div class="grid">
+      <article class="card">
+        <a href="Pieces/SegmentBocoteBowl.html" class="card-link">
+          <picture>
+          <source type="image/webp" srcset="Images/SegmentBocoteBowl-1-320.webp 320w, Images/SegmentBocoteBowl-1-480.webp 480w, Images/SegmentBocoteBowl-1-960.webp 960w, Images/SegmentBocoteBowl-1-1600.webp 1600w" sizes="(max-width: 619px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 26px), (max-width: 1120px) 33vw, 350px">
+          <img src="Images/SegmentBocoteBowl-1-960.jpg" width="960" height="640" alt="Swirling grain inside the segmented Bocote bowl" fetchpriority="high" decoding="async">
+        </picture>
+          <h2>Segmented Bocote Bowl</h2>
+        </a>
+        <div class="listing" data-listing="SegmentBocoteBowl"><span class="status available">Available</span> <span class="price">$350 <small>USD</small></span> <button class="btn" data-add="SegmentBocoteBowl" type="button" hidden>Add to Cart</button> <a class="ask" href="contact.html?piece=SegmentBocoteBowl">Ask about this piece</a></div>
+      </article>
+      <article class="card">
+        <a href="Pieces/GoldenManHF.html" class="card-link">
+          <picture>
+          <source type="image/webp" srcset="Images/GoldenManHF-3-320.webp 320w, Images/GoldenManHF-3-480.webp 480w, Images/GoldenManHF-3-960.webp 960w, Images/GoldenManHF-3-1600.webp 1600w" sizes="(max-width: 619px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 26px), (max-width: 1120px) 33vw, 350px">
+          <img src="Images/GoldenManHF-3-960.jpg" width="960" height="640" alt="Manzanita hollow form with golden epoxy at the rim and base" loading="lazy" decoding="async">
+        </picture>
+          <h2>Manzanita Hollow Form — Golden Epoxy</h2>
+        </a>
+        <div class="listing" data-listing="GoldenManHF"><span class="status sold">Sold</span> <span class="price">$450 <small>USD</small></span></div>
+      </article>
+      <article class="card">
+        <a href="Pieces/CherryBurlGoblet.html" class="card-link">
+          <picture>
+          <source type="image/webp" srcset="Images/CherryBurlGoblet-1-320.webp 320w, Images/CherryBurlGoblet-1-480.webp 480w, Images/CherryBurlGoblet-1-960.webp 960w, Images/CherryBurlGoblet-1-1600.webp 1600w" sizes="(max-width: 619px) calc(100vw - 32px), (max-width: 959px) calc(50vw - 26px), (max-width: 1120px) 33vw, 350px">
+          <img src="Images/CherryBurlGoblet-1-960.jpg" width="960" height="640" alt="Cherry burl goblet with turquoise epoxy and two rings around its stem" loading="lazy" decoding="async">
+        </picture>
+          <h2>Cherry Burl Goblet</h2>
+        </a>
+        <div class="listing" data-listing="CherryBurlGoblet"><span class="status sold">Sold</span> <span class="price">$750 <small>USD</small></span></div>
+      </article>
     </div>
-
-    <div class="custom-order">
-      <strong>Looking for something custom?</strong>
-      <p>Commission a piece made just for you. Tell me the wood species, size, and style you love.</p>
-      <a class="btn" href="/contact.html">Start a custom order</a>
-    </div>
+    <section class="custom-order">
+      <h2>Looking for something custom?</h2>
+      <p>Tell me the wood, size, and style you have in mind.</p>
+      <a class="btn" href="contact.html">Start a custom order</a>
+    </section>
   </main>
-
-  <script src="https://www.paypal.com/sdk/js?client-id=sb&currency=USD"></script>
-  <script src="/cart.js?v=4"></script>
+  <footer><p>© Russell's Woodart</p></footer>
 </body>
 </html>

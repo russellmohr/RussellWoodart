@@ -1,227 +1,122 @@
-// ======= Catalog (update titles/prices/images here) =======
-const RW_PRODUCTS = {
-  "GoldenManHF": {
-    id: "GoldenManHF",
-    name: "Manzanita Hollow Form — Golden Epoxy",
-    price: 45000,
-    img: "/Images/Gallery/GoldenManHF/GoldenManHF-1.jpg"
-  },
-  "SegmentBocoteBowl": {
-    id: "SegmentBocoteBowl",
-    name: "Segment Bocote Bowl",
-    price: 35000, // updated to $350
-    img: "/Images/Gallery/SegmentBocoteBowl/SegmentBocoteBowl-1.jpg"
-  },
-  "CherryBurlGoblet": {
-    id: "CherryBurlGoblet",
-    name: "Cherry Burl Goblet",
-    price: 26000,
-    img: "/Images/Gallery/CherryBurlGoblet/CherryBurlGoblet-1.jpg"
-  }
-};
-
-// ======= LocalStorage keys (bump versions if schema changes) =======
-const RW_CART_KEY  = "rw_cart_v4";
-const RW_STOCK_KEY = "rw_stock_v2";
-
-// ======= Helpers =======
-const $$ = (s) => document.querySelector(s);
-
-function rwLoadCart(){ try { return JSON.parse(localStorage.getItem(RW_CART_KEY)) || []; } catch { return []; } }
-function rwSaveCart(cart){ localStorage.setItem(RW_CART_KEY, JSON.stringify(cart)); rwRenderCart(); rwUpdateHeaderCount(); }
-
-function rwDefaultStock(){
-  // Default: 1 each (one-of-a-kind), but Cherry Burl Goblet is SOLD now.
-  const s = {};
-  Object.keys(RW_PRODUCTS).forEach(id => { s[id] = 1; });
-  s["CherryBurlGoblet"] = 0; // SOLD by default
-  return s;
-}
-function rwLoadStock(){
-  let s;
-  try { s = JSON.parse(localStorage.getItem(RW_STOCK_KEY)); } catch {}
-  if (!s || typeof s !== 'object') {
-    s = rwDefaultStock();
-    localStorage.setItem(RW_STOCK_KEY, JSON.stringify(s));
-  } else {
-    // ensure Cherry remains SOLD by default
-    if (typeof s["CherryBurlGoblet"] === "undefined" || s["CherryBurlGoblet"] !== 0) {
-      s["CherryBurlGoblet"] = 0;
-      localStorage.setItem(RW_STOCK_KEY, JSON.stringify(s));
+// Only the selected IDs are stored locally. Prices and availability come from catalog.js.
+(() => {
+  const byId = id => document.getElementById(id);
+  if (typeof artwork === "undefined" || !byId("headerCartBtn")) return;
+  const preview = document.body.hasAttribute("data-preview");
+  const key = preview ? "rw_preview_cart" : "rw_cart_v4";
+  const email = "russellm.woodart@gmail.com";
+  const available = id => typeof id === "string" && Object.hasOwn(artwork,id)
+    && artwork[id].status === "Available" && Number.isSafeInteger(artwork[id].price) && artwork[id].price > 0;
+  const clean = ids => [...new Set(Array.isArray(ids) ? ids.filter(available) : [])];
+  const dollars = n => "$" + n.toLocaleString("en-US") + " USD";
+  let cart = [], memoryOnly = false;
+  function save(ids) {
+    cart = clean(ids);
+    if (!memoryOnly) {
+      try { localStorage.setItem(key, JSON.stringify(cart)); }
+      catch { memoryOnly = true; }
     }
   }
-  return s;
-}
-function rwSaveStock(stock){
-  localStorage.setItem(RW_STOCK_KEY, JSON.stringify(stock));
-  rwDisableAddedButtons();
-  rwUpdateStatusBadges();
-}
-
-function rwIsSold(id){
-  const stock = rwLoadStock();
-  return stock[id] === 0;
-}
-function rwMarkSold(ids){
-  const stock = rwLoadStock();
-  ids.forEach(id => { if (id in stock) stock[id] = 0; });
-  rwSaveStock(stock);
-}
-
-function rwAddToCart(id){
-  if (!RW_PRODUCTS[id]) return;
-  if (rwIsSold(id)) {
-    alert("Sorry, this piece has been sold.");
-    return;
+  function read() {
+    cart = clean(cart);
+    if (memoryOnly) return;
+    let stored;
+    try { stored = localStorage.getItem(key); }
+    catch { memoryOnly = true; return; }
+    try { cart = clean(JSON.parse(stored || "[]")); }
+    catch { cart = []; }
+    if (stored !== null && stored !== JSON.stringify(cart)) save(cart);
   }
-  const cart = rwLoadCart();
-  if (!cart.includes(id)) cart.push(id);
-  rwSaveCart(cart);
-  rwDisableAddedButtons();
-  rwOpenCart();
-}
-function rwRemoveFromCart(id){
-  const cart = rwLoadCart().filter(x => x !== id);
-  rwSaveCart(cart);
-  rwDisableAddedButtons();
-}
-
-function rwCartLines(){ return rwLoadCart().map(id => RW_PRODUCTS[id]).filter(Boolean); }
-function rwCartTotalCents(){ return rwCartLines().reduce((s,p)=>s+p.price, 0); }
-function rwFmtUSD(c){ return new Intl.NumberFormat('en-US',{ style:'currency', currency:'USD' }).format(c/100); }
-
-// ======= Drawer + rendering =======
-let rwDrawer;
-function rwOpenCart(){
-  rwDrawer = rwDrawer || $$('#cartDrawer');
-  if (rwDrawer){
-    rwDrawer.classList.add("open");
-    rwDrawer.setAttribute("aria-hidden","false");
-    rwRenderCart();
-  }
-}
-function rwCloseCart(){
-  rwDrawer = rwDrawer || $$('#cartDrawer');
-  if (rwDrawer){
-    rwDrawer.classList.remove("open");
-    rwDrawer.setAttribute("aria-hidden","true");
-  }
-}
-
-function rwRenderCart(){
-  const itemsDiv = $$('#cartItems'); const totalSpan = $$('#cartTotal');
-  if (!itemsDiv || !totalSpan) return;
-
-  const lines = rwCartLines();
-  if (!lines.length){
-    itemsDiv.innerHTML = "<p>Your cart is empty.</p>";
-    totalSpan.textContent = "$0.00";
-  } else {
-    itemsDiv.innerHTML = lines.map(l => `
-      <div class="cart-row">
-        <img src="${l.img}" alt="${l.name}"/>
-        <h4>${l.name}</h4>
-        <button class="btn" style="padding:6px 10px" onclick="RWCart.remove('${l.id}')">Remove</button>
-        <div style="font-weight:800;text-align:right">${rwFmtUSD(l.price)}</div>
-      </div>
-    `).join('');
-    totalSpan.textContent = rwFmtUSD(rwCartTotalCents());
-  }
-
-  // PayPal buttons render fresh each time drawer opens
-  const paypalDiv = $$('#paypal-button-container');
-  if (paypalDiv && window.paypal){
-    paypalDiv.innerHTML = "";
-    window.paypal.Buttons({
-      createOrder: (data, actions) => {
-        const value = (rwCartTotalCents()/100).toFixed(2);
-        if (value === "0.00") return;
-        return actions.order.create({
-          purchase_units: [{
-            amount: {
-              currency_code: "USD",
-              value,
-              breakdown: { item_total: { currency_code: "USD", value } }
-            },
-            items: rwCartLines().map(l => ({
-              name: l.name,
-              unit_amount: { currency_code: "USD", value: (l.price/100).toFixed(2) },
-              quantity: "1"
-            }))
-          }]
-        });
-      },
-      onApprove: (data, actions) =>
-        actions.order.capture().then(details => {
-          // mark purchased items as SOLD
-          const purchasedIds = rwLoadCart();
-          rwMarkSold(purchasedIds);
-          localStorage.removeItem(RW_CART_KEY);
-          rwRenderCart();
-          rwDisableAddedButtons();
-          alert("Thank you, " + (details.payer.name?.given_name || "collector") + "! Your order was completed.");
-          rwCloseCart();
-        })
-    }).render('#paypal-button-container');
-  }
-}
-
-function rwUpdateHeaderCount(){ const c = $$('#cartCount'); if (c) c.textContent = rwLoadCart().length; }
-
-// ======= Button & Status states =======
-function rwDisableAddedButtons(){
-  const cart = rwLoadCart();
-  const stock = rwLoadStock();
-  document.querySelectorAll("[data-add]").forEach(btn => {
-    const id = btn.dataset.add;
-    if (!id) return;
-
-    btn.classList.remove('added'); // reset style each pass
-
-    if (stock[id] === 0) {
-      btn.textContent = "Sold";
-      btn.disabled = true;
+  const dialog = document.createElement("dialog");
+  dialog.id = "cartDrawer";
+  dialog.setAttribute("aria-labelledby","cartTitle");
+  dialog.innerHTML = `
+    <div class="cart-heading"><h2 id="cartTitle">Your cart</h2>
+      <button type="button" id="closeCart" autofocus>Close</button></div>
+    <div id="cartItems"></div>
+    <div id="cartSummary">
+      <p class="cart-total">Subtotal <strong id="cartTotal"></strong></p>
+      <p>I’ll confirm availability and shipping by email. Adding a piece to your cart doesn’t reserve it or take payment.</p>
+      <a class="btn" id="requestOrder">Request order by email</a>
+      <p class="cart-help">Review and send the draft in your email app, or write to
+        <a href="mailto:${email}">${email}</a>.</p>
+    </div>`;
+  document.body.append(dialog);
+  const items = byId("cartItems"), order = byId("requestOrder");
+  function render() {
+    byId("headerCartBtn").hidden = false;
+    byId("cartCount").textContent = String(cart.length);
+    for (const button of document.querySelectorAll("[data-add]")) {
+      const id = button.dataset.add;
+      button.hidden = !available(id);
+      button.textContent = cart.includes(id) ? "View Cart" : "Add to Cart";
+    }
+    items.replaceChildren();
+    let total = 0;
+    const lines = [];
+    for (const id of cart) {
+      const piece = artwork[id];
+      const row = document.createElement("div");
+      row.className = "cart-row";
+      const title = document.createElement("strong");
+      title.textContent = piece.title;
+      const price = document.createElement("span");
+      price.textContent = dollars(piece.price);
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.dataset.remove = id;
+      remove.textContent = "Remove";
+      remove.setAttribute("aria-label", "Remove " + piece.title);
+      row.append(title, price, remove);
+      items.append(row);
+      total += piece.price;
+      lines.push(piece.title + " — " + dollars(piece.price));
+    }
+    byId("cartTotal").textContent = dollars(total);
+    byId("cartSummary").hidden = !cart.length;
+    if (!cart.length) {
+      items.textContent = "Your cart is empty.";
+      order.removeAttribute("href");
       return;
     }
-    if (cart.includes(id)) {
-      btn.textContent = "Added to Cart";
-      btn.classList.add('added');   // green style
-      btn.disabled = true;
-      return;
+    const body = ["Hello Russell,", "", "I’d like to purchase the following:", ...lines, "",
+      "Subtotal: " + dollars(total), "", "Please confirm availability and shipping.", "Thank you!"].join("\r\n");
+    order.href = "mailto:" + email + "?subject=" + encodeURIComponent("Russell’s Woodart order request") +
+      "&body=" + encodeURIComponent(body);
+  }
+  function sync() { read(); render(); }
+  function openCart(id) {
+    read();
+    if (available(id) && !cart.includes(id)) save([...cart,id]);
+    render();
+    if (!dialog.open) dialog.showModal();
+  }
+  document.addEventListener("click", event => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    if (button.id === "headerCartBtn") openCart();
+    else if (button.id === "closeCart") dialog.close();
+    else if (available(button.dataset.add)) openCart(button.dataset.add);
+    else if (button.dataset.remove) {
+      read();
+      save(cart.filter(id => id !== button.dataset.remove));
+      render();
+      byId("closeCart").focus();
     }
-    btn.textContent = "Add to Cart";
-    btn.disabled = false;
   });
-}
-
-function rwUpdateStatusBadges(){
-  const stock = rwLoadStock();
-  document.querySelectorAll("[data-status-id]").forEach(el => {
-    const id = el.getAttribute("data-status-id");
-    if (!id) return;
-    const sold = stock[id] === 0;
-    el.textContent = sold ? "Sold" : "Available";
-    el.style.color = sold ? "#a00" : "inherit";
-    const addBtn = document.querySelector(`[data-add="${id}"]`);
-    if (addBtn && sold) { addBtn.textContent = "Sold"; addBtn.disabled = true; addBtn.classList.remove('added'); }
+  order.addEventListener("click", event => {
+    const before = cart.join(",");
+    read();
+    if (!cart.length || before !== cart.join(",")) {
+      event.preventDefault();
+      render();
+      byId("closeCart").focus();
+    }
   });
-}
-
-// Public API (safe for inline onclick)
-window.RWCart = { add: rwAddToCart, remove: rwRemoveFromCart, open: rwOpenCart, close: rwCloseCart };
-
-// Boot
-document.addEventListener('DOMContentLoaded', () => {
-  const openBtn = $$('#headerCartBtn'); const closeBtn = $$('#closeCart');
-  if (openBtn) openBtn.addEventListener('click', rwOpenCart);
-  if (closeBtn)  closeBtn.addEventListener('click', rwCloseCart);
-
-  // ?add=ID support
-  const addParam = new URLSearchParams(location.search).get("add");
-  if (addParam && RW_PRODUCTS[addParam]) rwAddToCart(addParam);
-
-  rwUpdateHeaderCount();
-  rwDisableAddedButtons();
-  rwUpdateStatusBadges();
-  rwRenderCart();
-});
+  window.addEventListener("storage", e => { if (e.key === key || e.key === null) sync(); });
+  window.addEventListener("pageshow",sync);
+  if (preview) window.addEventListener("hashchange",sync);
+  const requested = new URLSearchParams(location.search).get("add");
+  if (available(requested)) openCart(requested);
+  else sync();
+})();

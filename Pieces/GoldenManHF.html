@@ -1,106 +1,82 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Manzanita Hollow Form (Golden Epoxy) | Russell's Woodart</title>
-  <link rel="stylesheet" href="/style.css" />
-  <style>
-    .video { width:100%; max-width: 820px; margin-top:16px; aspect-ratio:16/9; background:#000; border-radius:10px; overflow:hidden; }
-    .video iframe { width:100%; height:100%; border:0; display:block; }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manzanita Hollow Form — Golden Epoxy | Russell's Woodart</title>
+  <base href="../">
+  <link rel="icon" type="image/webp" href="Images/Woodart-240.webp">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="photos.js"></script>
+  <script defer src="cart.js?v=5"></script>
 </head>
 <body>
   <header class="site-header">
-    <div class="header-left">
-      <a href="/index.html"><img src="/Images/Logo.png" alt="Russell's Woodart logo" class="header-logo"/></a>
-      <div class="title-block">
-        <h1 class="site-title">Russell's Woodart</h1>
-        <p class="tagline">Inspired by nature, shaped by hand</p>
-      </div>
-    </div>
-    <nav class="nav">
-      <a href="/index.html">Home</a>
-      <a href="/gallery.html">Gallery</a>
-      <a href="/shop.html">Shop</a>
-      <a href="/contact.html">Contact</a>
+    <a class="brand" href="index.html">
+      <img src="Images/Woodart-240.webp" width="80" height="80" alt="Russell's Woodart tree logo" class="header-logo">
+      <span class="title-block"><span class="site-title">Russell's Woodart</span>
+        <span class="tagline">Inspired by nature, shaped by hand</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="shop.html">Shop</a>
+      <a href="contact.html">Contact</a>
+      <button id="headerCartBtn" class="cart-link" type="button" aria-haspopup="dialog" aria-controls="cartDrawer" hidden>Cart (<span id="cartCount">0</span>)</button>
     </nav>
-    <div class="header-right">
-      <button id="headerCartBtn" class="cart-link">
-        <span class="icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 .001 4.001A2 2 0 0 0 17 18zM6.2 5l.4 2h12.2l-1.2 6H8.3l-.3-1.5H6.5L7.2 16h11.2a1 1 0 0 0 .98-.804l1.5-7.5A1 1 0 0 0 19.9 6H6.8L6.5 4.5A1 1 0 0 0 5.5 4H4v2h1.2z"/></svg>
-        </span>
-        Cart (<span id="cartCount">0</span>)
-      </button>
-    </div>
   </header>
-
-  <!-- CART DRAWER -->
-  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
-    <div class="cart-header">
-      <h3 style="margin:0">Your Cart</h3>
-      <button id="closeCart" class="btn" style="padding:6px 10px">Close</button>
-    </div>
-    <div class="cart-items" id="cartItems"></div>
-    <div class="cart-total"><span>Total</span><span id="cartTotal">$0.00</span></div>
-    <div class="paypal-wrap">
-      <div id="paypal-button-container"></div>
-      <small style="color:#777;display:block;margin-top:6px;">PayPal checkout — USD</small>
-    </div>
-  </aside>
-
   <main class="piece">
+    <h1>Manzanita Hollow Form — Golden Epoxy</h1>
     <div class="piece-media">
-      <img id="mainImg" src="/Images/Gallery/GoldenManHF/GoldenManHF-1.jpg" alt="Manzanita Hollow Form with Golden Epoxy - main view" class="piece-main"/>
-
-      <div class="thumbs">
-        <img src="/Images/Gallery/GoldenManHF/GoldenManHF-1.jpg" data-full="/Images/Gallery/GoldenManHF/GoldenManHF-1.jpg" alt="Main view" loading="lazy"/>
-        <img src="/Images/Gallery/GoldenManHF/GoldenManHF-2.jpg" data-full="/Images/Gallery/GoldenManHF/GoldenManHF-2.jpg" alt="Angle view" loading="lazy"/>
-        <img src="/Images/Gallery/GoldenManHF/GoldenManHF-3.jpg" data-full="/Images/Gallery/GoldenManHF/GoldenManHF-3.jpg" alt="Detail view" loading="lazy"/>
+      <a class="main-view" id="viewLarge" href="Images/Gallery/GoldenManHF/GoldenManHF-3.JPG" target="_blank" rel="noopener">
+        <picture>
+          <source type="image/webp" srcset="Images/GoldenManHF-3-480.webp 480w, Images/GoldenManHF-3-960.webp 960w, Images/GoldenManHF-3-1600.webp 1600w" sizes="(max-width: 850px) calc(100vw - 32px), (max-width: 1120px) 54vw, 594px">
+          <img id="mainImg" class="piece-main" src="Images/GoldenManHF-3-960.jpg" width="960" height="640" alt="Manzanita hollow form with golden epoxy at the rim and base" fetchpriority="high" decoding="async">
+        </picture>
+        <span>View full size <span aria-hidden="true">↗</span></span>
+      </a>
+      <div class="thumbs" aria-label="Views of this piece">
+        <a href="Images/Gallery/GoldenManHF/GoldenManHF-3.JPG" data-photo="Images/GoldenManHF-3" aria-label="View photo 1 of 4. Manzanita hollow form with golden epoxy at the rim and base" aria-current="true">
+          <picture>
+            <source type="image/webp" srcset="Images/GoldenManHF-3-320.webp 320w, Images/GoldenManHF-3-480.webp 480w" sizes="(max-width: 620px) 30vw, 190px">
+            <img src="Images/GoldenManHF-3-960.jpg" width="960" height="640" alt="Manzanita hollow form with golden epoxy at the rim and base" loading="lazy">
+          </picture>
+        </a>
+        <a href="Images/Gallery/GoldenManHF/GoldenManHF-2.JPG" data-photo="Images/GoldenManHF-2" aria-label="View photo 2 of 4. A ribbon of golden epoxy running down the manzanita burl">
+          <picture>
+            <source type="image/webp" srcset="Images/GoldenManHF-2-320.webp 320w, Images/GoldenManHF-2-480.webp 480w" sizes="(max-width: 620px) 30vw, 190px">
+            <img src="Images/GoldenManHF-2-960.jpg" width="960" height="640" alt="A ribbon of golden epoxy running down the manzanita burl" loading="lazy">
+          </picture>
+        </a>
+        <a href="Images/Gallery/GoldenManHF/GoldenManHF-4.JPG" data-photo="Images/GoldenManHF-4" aria-label="View photo 3 of 4. Reverse side of the hollow form with a dark burl edge">
+          <picture>
+            <source type="image/webp" srcset="Images/GoldenManHF-4-320.webp 320w, Images/GoldenManHF-4-480.webp 480w" sizes="(max-width: 620px) 30vw, 190px">
+            <img src="Images/GoldenManHF-4-960.jpg" width="960" height="640" alt="Reverse side of the hollow form with a dark burl edge" loading="lazy">
+          </picture>
+        </a>
+        <a href="Images/Gallery/GoldenManHF/GoldenManHF-1.JPG" data-photo="Images/GoldenManHF-1" aria-label="View photo 4 of 4. Close view of the polished rim and figured manzanita">
+          <picture>
+            <source type="image/webp" srcset="Images/GoldenManHF-1-320.webp 320w, Images/GoldenManHF-1-480.webp 480w" sizes="(max-width: 620px) 30vw, 190px">
+            <img src="Images/GoldenManHF-1-960.jpg" width="960" height="640" alt="Close view of the polished rim and figured manzanita" loading="lazy">
+          </picture>
+        </a>
       </div>
-
-      <a href="/Images/Gallery/GoldenManHF/GoldenManHF-1.jpg" class="btn" id="viewLarge" target="_blank" rel="noopener">View full size</a>
-
-      <div class="video">
-        <iframe src="https://www.youtube.com/embed/RCcbTjLzOkI" title="Manzanita Hollow Form — Golden Epoxy | Build Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-      </div>
+      <p id="photo-caption" aria-live="polite">Manzanita hollow form with golden epoxy at the rim and base</p>
     </div>
-
-    <section class="piece-info">
-      <h2>Manzanita Hollow Form — Golden Epoxy</h2>
-      <p>Inspired by nature, shaped by hand.</p>
-      <ul class="specs">
-        <li><strong>Wood:</strong> Manzanita Burl</li>
-        <li><strong>Dimensions:</strong> 10&quot; × 5&quot; (example)</li>
-        <li><strong>Finish:</strong> Golden-tinted epoxy, high-gloss polish</li>
-        <li><strong>Status:</strong> <span class="status" data-status-id="GoldenManHF">Available</span></li>
-      </ul>
-
-      <p style="margin-top:14px;">
-        <button class="btn" data-add="GoldenManHF" onclick="RWCart.add('GoldenManHF')">Add to Cart</button>
-        <a href="/gallery.html" class="btn" style="margin-left:8px;">← Back to Gallery</a>
-      </p>
+    <section class="piece-info" aria-label="Artwork details">
+      <div class="listing" data-listing="GoldenManHF"><span class="status sold">Sold</span> <span class="price">$450 <small>USD</small></span></div>
+      <p>Manzanita burl and golden epoxy.</p>
+      <dl>
+        <dt>Wood</dt><dd>Manzanita burl</dd>
+        <dt>Finish</dt><dd>Golden-tinted epoxy, high-gloss polish</dd>
+      </dl>
+      <a href="gallery.html">← Back to Gallery</a>
     </section>
+    <div class="video">
+      <iframe loading="lazy" src="https://www.youtube.com/embed/RCcbTjLzOkI" title="Making the Manzanita Hollow Form — Golden Epoxy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
   </main>
-
-  <script>
-    (function(){
-      const mainImg  = document.getElementById('mainImg');
-      const viewLink = document.getElementById('viewLarge');
-      const thumbs   = document.querySelectorAll('.thumbs img');
-      thumbs.forEach(img => {
-        img.addEventListener('click', () => {
-          const src = img.getAttribute('data-full') || img.src;
-          mainImg.src = src;
-          viewLink.href = src;
-          thumbs.forEach(t => t.classList.remove('active-thumb'));
-          img.classList.add('active-thumb');
-        });
-      });
-    })();
-  </script>
-
-  <script src="https://www.paypal.com/sdk/js?client-id=sb&currency=USD"></script>
-  <script src="/cart.js?v=3"></script>
+  <footer><p>© Russell's Woodart</p></footer>
 </body>
 </html>

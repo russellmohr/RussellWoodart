@@ -70,7 +70,7 @@
       row.append(title, price, remove);
       items.append(row);
       total += piece.price;
-      lines.push(piece.title + " — " + dollars(piece.price));
+      lines.push(piece.title + ": " + dollars(piece.price));
     }
     byId("cartTotal").textContent = dollars(total);
     byId("cartSummary").hidden = !cart.length;

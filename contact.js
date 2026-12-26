@@ -7,7 +7,7 @@ form.addEventListener("submit", event => {
   const body = [data.get("details").trim(), "", data.get("name").trim(),
     "Reply to " + data.get("email").trim()].join("\r\n");
   const draft = form.getAttribute("action") + "?subject=" +
-    encodeURIComponent("Woodart inquiry — " + subject) + "&body=" + encodeURIComponent(body);
+    encodeURIComponent("Woodart inquiry: " + subject) + "&body=" + encodeURIComponent(body);
   document.querySelector("#email-help").hidden = false;
   window.location.href = draft;
 });

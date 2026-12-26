@@ -3,7 +3,7 @@
 // the HTML copies for visitors with scripting disabled before publishing.
 const artwork = {
   SegmentBocoteBowl: { title: "Segmented Bocote Bowl", price: 350, status: "Available" },
-  GoldenManHF: { title: "Manzanita Hollow Form — Golden Epoxy", price: 450, status: "Sold" },
+  GoldenManHF: { title: "Manzanita Hollow Form with Golden Epoxy", price: 450, status: "Sold" },
   CherryBurlGoblet: { title: "Cherry Burl Goblet", price: 750, status: "Sold" }
 };
 
